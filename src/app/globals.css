@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #050505;
+  --foreground: #ffffff;
+  --creator-lime: #ccff00;
+  --creator-lime-hover: #b8e600;
+  --creator-dark: #050505;
+  --creator-card-dark: #0c0d0e;
+
+  /* Spacing Tokens */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4.5rem;
+  --space-3xl: 6rem;
+
+  /* Typography Fluid Sizing */
+  --font-size-hero: clamp(2.5rem, 5vw + 1rem, 5.25rem);
+  --font-size-h1: clamp(2rem, 3.5vw + 0.5rem, 3.75rem);
+  --font-size-h2: clamp(1.6rem, 2.5vw + 0.5rem, 2.75rem);
+  --font-size-body: clamp(0.95rem, 1vw + 0.2rem, 1.125rem);
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  letter-spacing: -0.015em;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Fluid Editorial Typography */
+.hero-title {
+  font-size: var(--font-size-hero);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  font-weight: 900;
+}
+
+.section-title {
+  font-size: var(--font-size-h1);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  font-weight: 900;
+}
+
+.section-subtitle {
+  font-size: var(--font-size-body);
+  line-height: 1.6;
+}
+
+/* Glassmorphism & Glow Tokens */
+.glass-card {
+  background: rgba(12, 13, 14, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card-hover {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card-hover:hover {
+  background: rgba(18, 20, 22, 0.85);
+  border-color: rgba(204, 255, 0, 0.35);
+  box-shadow: 0 12px 35px -10px rgba(204, 255, 0, 0.15);
+  transform: translateY(-4px);
+}
+
+.lime-glow {
+  box-shadow: 0 0 25px rgba(204, 255, 0, 0.25);
+}
+
+.lime-text-glow {
+  text-shadow: 0 0 20px rgba(204, 255, 0, 0.4);
+}
+
+/* Custom Scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
